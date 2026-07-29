@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Form</title>
+</head>
+<body>
+    <h2>SessionStorage Feedback Form</h2>
+    <label>Full Name</label><br>
+    <input type="text" id="name" placeholder="Enter your Name"><br><br>
+
+    <label>Email ID</label><br>
+    <input type="email" id="email" placeholder="Enter your Email ID"><br><br>
+
+    <label>Reason for Visit</label><br>
+    <select id="reason">
+        <option value="">Select</option>
+        <option value="Product Purchase">Product Purchase</option>
+        <option value="Customer Support">Customer Support</option>
+        <option value="Browsing">Browsing / Research</option>
+        <option value="Other">Other</option>
+    </select><br><br>
+
+    <label>Overall Satisfaction</label><br>
+    <select id="over">
+        <option value="">Select</option>
+        <option value="1 - Very Dissatisfied">1 - Very Dissatisfied</option>
+        <option value="2 - Dissatisfied">2 - Dissatisfied</option>
+        <option value="3 - Neutral">3 - Neutral</option>
+        <option value="4 - Satisfied">4 - Satisfied</option>
+        <option value="5 - Very Satisfied">5 - Very Satisfied</option>
+    </select><br><br>
+
+    <label>Ease of Use</label><br>
+    <select id="ease">
+        <option value="">Select</option>
+        <option value="Very Easy">Very Easy</option>
+        <option value="Easy">Easy</option>
+        <option value="Neutral">Neutral</option>
+        <option value="Difficult">Difficult</option>
+        <option value="Very Difficult">Very Difficult</option>
+    </select><br><br>
+
+    <label>Product Quality</label><br>
+    <select id="qual">
+        <option value="">Select</option>
+        <option value="Excellent">Excellent</option>
+        <option value="Good">Good</option>
+        <option value="Average">Average</option>
+        <option value="Poor">Poor</option>
+        <option value="Very Poor">Very Poor</option>
+    </select><br><br>
+
+    <label>Customer Support Helpfulness</label><br>
+    <select id="staff">
+        <option value="">Select</option>
+        <option value="N/A">N/A - No interaction</option>
+        <option value="Extremely Helpful">Extremely Helpful</option>
+        <option value="Somewhat Helpful">Somewhat Helpful</option>
+        <option value="Unhelpful">Unhelpful</option>
+    </select><br><br>
+
+    <label>Recommend us</label><br>
+   <select id="recom">
+    <option value="">Select</option>
+    <option value="1">1</option>
+    <option value="2">2</option>
+    <option value="3">3</option>
+    <option value="4">4</option>
+    <option value="5">5</option>
+    <option value="6">6</option>
+    <option value="7">7</option>
+    <option value="8">8</option>
+    <option value="9">9</option>
+    <option value="10">10</option>
+    </select><br><br>
+
+    <label>What can we improve?</label><br>
+    <select id="improve">
+        <option value="">Select</option>
+        <option value="Product Selection">Product Selection</option>
+        <option value="Pricing">Pricing</option>
+        <option value="Website">Website / App</option>
+        <option value="Delivery">Delivery / Service Speed</option>
+        <option value="Support">Customer Support</option>
+    </select><br><br>
+
+    <label>Additional Comments</label><br>
+    <textarea id="comments" rows="4"></textarea><br><br>
+
+    <button onclick="submitData()">Submit</button>
+    <button onclick="displaydata()">Show Data</button>
+
+    <script>
+        function submitData(){
+            let user = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                reason: document.getElementById('reason').value,
+                over: document.getElementById('over').value,
+                ease: document.getElementById('ease').value,
+                qual: document.getElementById('qual').value,
+                staff: document.getElementById('staff').value,
+                recom: document.getElementById('recom').value,
+                improve: document.getElementById('improve').value,
+                comments: document.getElementById('comments').value
+            };
+
+            sessionStorage.setItem('user', JSON.stringify(user));
+            alert('Submitted Successfully');
+        }
+
+        function displaydata(){
+            let d = JSON.parse(sessionStorage.getItem('user'));
+
+            alert(
+                "Name: " + d.name +
+                "\nEmail: " + d.email +
+                "\nReason: " + d.reason +
+                "\nSatisfaction: " + d.over +
+                "\nEase: " + d.ease +
+                "\nQuality: " + d.qual +
+                "\nSupport: " + d.staff +
+                "\nRecommend: " + d.recom +
+                "\nImprove: " + d.improve +
+                "\nComments: " + d.comments
+            );
+        }
+    </script>
+
+</body>
+</html>
